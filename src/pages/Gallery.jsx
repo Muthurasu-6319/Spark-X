@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, ArrowRight } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Gallery.css';
 
 const galleryItems = [
@@ -62,6 +63,11 @@ const galleryItems = [
 ];
 
 const Gallery = () => {
+  useSeo(
+    'Dance Studio Photos, Videos & Showcase | Spark X Dance Studio',
+    'Browse photos and videos of our modern dance floor, showcase performances, events, and student practice sessions at Spark X Dance Studio.'
+  );
+
   const [filter, setFilter] = useState('ALL');
   const [lightboxImg, setLightboxImg] = useState(null);
 

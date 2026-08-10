@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Flame, MusicNote, UsersThree, ChartLineUp, Star } from '@phosphor-icons/react';
+import useSeo from '../../hooks/useSeo';
 import '../services/ServicePages.css';
 
 const offers = [
@@ -32,8 +33,14 @@ const whyJoin = [
   { title: 'All Levels Welcome', desc: 'Whether it\'s your first class or you\'ve been dancing for years — everyone has a place here.' },
 ];
 
-const RegularClasses = () => (
-  <div>
+const RegularClasses = () => {
+  useSeo(
+    'Regular Dance Batches & Monthly Training | Spark X Dance Studio',
+    'Build technique, synchronization, and confidence with regular monthly dance training classes for all ages at Spark X Dance Studio.'
+  );
+
+  return (
+    <div>
     {/* ── Hero ── */}
     <section
       className="svc-hero"
@@ -235,8 +242,9 @@ const RegularClasses = () => (
         </div>
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default RegularClasses;
 

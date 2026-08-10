@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User } from '@phosphor-icons/react';
 import { blogPosts } from './BlogData';
+import useSeo from '../hooks/useSeo';
 import './BlogPost.css';
 
 const BlogPost = () => {
@@ -10,14 +11,12 @@ const BlogPost = () => {
   
   const post = blogPosts.find(p => p.id === id);
 
+  useSeo(
+    post ? post.seoTitle : 'Blog Article Details',
+    post ? post.seoDescription : 'Spark X Dance Studio blog article details.'
+  );
+
   useEffect(() => {
-    if (post) {
-      document.title = `${post.seoTitle} | Spark X Dance Studio`;
-      const metaDescription = document.querySelector('meta[name="description"]');
-      if (metaDescription) {
-        metaDescription.setAttribute('content', post.seoDescription);
-      }
-    }
     window.scrollTo(0, 0);
   }, [post, id]);
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, InstagramLogo } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './DetailPages.css';
 
 const instructorData = {
@@ -46,6 +47,11 @@ const instructorData = {
 const InstructorProfile = () => {
   const { instructorId } = useParams();
   const inst = instructorData[instructorId];
+
+  useSeo(
+    inst ? `${inst.name} - Dance Instructor Profile` : 'Instructor Profile',
+    inst ? `Learn more about ${inst.name}, ${inst.role} at Spark X Dance Studio. Specialized in ${inst.styles.join(', ')}.` : 'Spark X Dance Studio trainer profile.'
+  );
 
   if (!inst) return (
     <div style={{ padding: '8rem 2rem', textAlign: 'center' }}>

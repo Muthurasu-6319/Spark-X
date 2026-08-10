@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, Users, ChartBar, Clock, ArrowLeft } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './DetailPages.css';
 
 const classData = {
@@ -82,6 +83,11 @@ const classData = {
 const ClassDetail = () => {
   const { classId } = useParams();
   const cls = classData[classId];
+
+  useSeo(
+    cls ? `${cls.name} Dance Classes in Sivakasi` : 'Dance Class Details',
+    cls ? `Join our high-energy ${cls.name} dance classes in Sivakasi at Spark X Dance Studio. Learn ${cls.learn.join(', ')} with professional trainers.` : 'Spark X Dance Studio class details.'
+  );
 
   if (!cls) return (
     <div style={{ padding: '8rem 2rem', textAlign: 'center' }}>

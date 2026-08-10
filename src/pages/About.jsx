@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import useSeo from '../hooks/useSeo';
 import {
   ArrowRight,
   MapPin,
@@ -321,21 +322,28 @@ const AboutLocation = () => (
 );
 
 /* ── Page Assembly ───────────────────────────────────── */
-const About = () => (
-  <div className="about-page">
-    <AboutHero />
-    <OurStory />
-    <StandsFor />
-    <TrainingPhilosophy />
-    <WhoCanJoin />
-    <DanceStyles />
-    <WhyChoose />
-    <Performances />
-    <StudioExperience />
-    <AboutCTA />
-    <AboutLocation />
-  </div>
-);
+const About = () => {
+  useSeo(
+    'About Our Dance Studio & Trainers in Sivakasi',
+    'Discover the story behind Spark X Dance Studio. Meet our professional trainers, explore our structured batches (Kids, Teens, Adults), and learn about our focus on performance guidance.'
+  );
+
+  return (
+    <div className="about-page">
+      <AboutHero />
+      <OurStory />
+      <StandsFor />
+      <TrainingPhilosophy />
+      <WhoCanJoin />
+      <DanceStyles />
+      <WhyChoose />
+      <Performances />
+      <StudioExperience />
+      <AboutCTA />
+      <AboutLocation />
+    </div>
+  );
+};
 
 export default About;
 

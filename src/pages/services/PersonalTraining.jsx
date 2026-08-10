@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChatTeardrop, Notepad, PersonSimpleRun, ChartLineUp, CheckCircle, Star } from '@phosphor-icons/react';
+import useSeo from '../../hooks/useSeo';
 import '../services/ServicePages.css';
 
 const perfectFor = [
@@ -44,8 +45,14 @@ const outcomes = [
 
 const styles = ['HIP HOP', 'FREESTYLE', 'WESTERN', 'FOLK', 'CINEMATIC FOLK', 'BREAKING'];
 
-const PersonalTraining = () => (
-  <div>
+const PersonalTraining = () => {
+  useSeo(
+    '1-on-1 Personal Dance Training & Coaching | Spark X Dance Studio',
+    'Accelerate your dance progress with personalized, private 1-on-1 sessions. Custom training plans available online and offline in Sivakasi.'
+  );
+
+  return (
+    <div>
     {/* ── Hero ── */}
     <section
       className="svc-hero"
@@ -213,8 +220,9 @@ const PersonalTraining = () => (
         </div>
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default PersonalTraining;
 

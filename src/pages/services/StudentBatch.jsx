@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Student, GraduationCap, Users, Star, CheckCircle, Lightning } from '@phosphor-icons/react';
+import useSeo from '../../hooks/useSeo';
 import '../services/ServicePages.css';
 
 const benefits = [
@@ -29,8 +30,14 @@ const howItWorks = [
   { step: '04', title: 'PERFORMANCE READY', desc: 'The group exits the batch as confident, synchronized and stage-ready performers.' },
 ];
 
-const StudentBatch = () => (
-  <div>
+const StudentBatch = () => {
+  useSeo(
+    'Special Student Batches & Group Training | Spark X Dance Studio',
+    'Organized group classes and specialized team choreography training to get your group synchronized and performance-ready.'
+  );
+
+  return (
+    <div>
     {/* ── Hero ── */}
     <section
       className="svc-hero"
@@ -190,7 +197,8 @@ const StudentBatch = () => (
         </div>
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default StudentBatch;

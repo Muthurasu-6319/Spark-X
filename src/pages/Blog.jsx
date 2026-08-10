@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, Funnel } from '@phosphor-icons/react';
 import { blogPosts } from './BlogData';
+import useSeo from '../hooks/useSeo';
 import './Blog.css';
 
 const Blog = () => {
+  useSeo(
+    'Dance Blog - Expert Tips, Training & Culture | Spark X Dance Studio',
+    'Explore our dance studio blog for tips on choosing styles, building stage confidence, choreography guides, and the health benefits of Hip Hop and Western dance.'
+  );
+
   const [selectedCategory, setSelectedCategory] = useState('ALL');
 
   useEffect(() => {
-    document.title = 'Spark X Dance Studio Dance Blog | Expert Dance Tips, Training & Culture';
-    // Add meta description for SEO
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Explore our dance studio blog for tips on choosing styles, building stage confidence, choreography guides, and the health benefits of Hip Hop and Western dance.');
-    }
     window.scrollTo(0, 0);
   }, []);
 

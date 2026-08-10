@@ -12,7 +12,14 @@ import TestimonialsSection from './HomeComponents/TestimonialsSection';
 import CTASection from './HomeComponents/CTASection';
 import LocationSection from './HomeComponents/LocationSection';
 
+import useSeo from '../hooks/useSeo';
+
 const Home = () => {
+  useSeo(
+    'Best Dance Classes in Sivakasi | Hip Hop, Western, Folk & Breaking',
+    'Welcome to Spark X Dance Studio in Sivakasi. Join our expert dance classes for Hip Hop, Western, Freestyle, Cinematic Folk, and Breaking. All ages welcome (Online & In-Studio)!'
+  );
+
   return (
     <div className="home-page">
       <HeroSection />

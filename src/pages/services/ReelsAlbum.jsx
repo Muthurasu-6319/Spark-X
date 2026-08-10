@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, InstagramLogo, YoutubeLogo, MusicNote, PlayCircle, Microphone, VideoCamera, CheckCircle, Lightning, Star } from '@phosphor-icons/react';
+import useSeo from '../../hooks/useSeo';
 import '../services/ServicePages.css';
 
 const services = [
@@ -57,8 +58,14 @@ const contentTypes = [
   'Wedding Surprises', 'Concept Videos', 'Flash Mob Videos', 'Cover Videos',
 ];
 
-const ReelsAlbum = () => (
-  <div>
+const ReelsAlbum = () => {
+  useSeo(
+    'Reels & Music Video Dance Choreography | Spark X Dance Studio',
+    'Level up your social media presence. Camera-first choreography and video assistance for Instagram Reels, YouTube Shorts, and music albums.'
+  );
+
+  return (
+    <div>
     {/* ── Cinematic Hero ── */}
     <section
       className="svc-hero"
@@ -210,8 +217,9 @@ const ReelsAlbum = () => (
         </div>
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default ReelsAlbum;
 

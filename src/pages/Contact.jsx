@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, InstagramLogo, Envelope, Clock, PaperPlaneRight } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Contact.css';
 
 const Contact = () => {
+  useSeo(
+    'Contact Spark X Dance Studio | Address, Phone & Location',
+    'Get in touch with us to book a free trial class. Find our studio address, phone numbers, WhatsApp, and interactive location map in Sivakasi.'
+  );
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',

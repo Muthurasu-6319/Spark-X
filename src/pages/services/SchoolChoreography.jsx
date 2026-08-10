@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Megaphone, Buildings, Trophy, Users, Star, Confetti, CheckCircle } from '@phosphor-icons/react';
+import useSeo from '../../hooks/useSeo';
 import '../services/ServicePages.css';
 
 const services = [
@@ -57,8 +58,14 @@ const eventTypes = [
   'Welcome Programs', 'Sports Day', 'Special Assemblies', 'Custom Events',
 ];
 
-const SchoolChoreography = () => (
-  <div>
+const SchoolChoreography = () => {
+  useSeo(
+    'School & College Event Choreography | Spark X Dance Studio',
+    'Get winning stages for your school annual day, college cultural fests, and group dance competitions with our professional choreographer coaching.'
+  );
+
+  return (
+    <div>
     {/* ── Hero ── */}
     <section
       className="svc-hero"
@@ -197,8 +204,9 @@ const SchoolChoreography = () => (
         </div>
       </div>
     </section>
-  </div>
-);
+    </div>
+  );
+};
 
 export default SchoolChoreography;
 

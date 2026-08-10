@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Users } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Schedule.css';
 
 const weekdayBatches = [
@@ -87,6 +88,11 @@ const BatchCard = ({ batch }) => (
 );
 
 const Schedule = () => {
+  useSeo(
+    'Dance Class Schedule & Timings | Spark X Dance Studio',
+    'Check out our weekly dance class schedule for Kids, Teens, and Adults. Find weekday and weekend batches for Hip Hop, Western, and Folk dance.'
+  );
+
   const [ageFilter, setAgeFilter] = useState('ALL');
 
   const filterBatches = (batches) =>

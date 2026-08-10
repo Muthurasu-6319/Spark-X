@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, InstagramLogo } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Instructors.css';
 
 const instructors = [
@@ -63,56 +64,62 @@ const InstructorCard = ({ instructor }) => (
 );
 
 /* ─── Instructors Page ────────────────────── */
-const Instructors = () => (
-  <div className="instructors-page">
-    {/* ── Hero ── */}
-    <section className="instructors-hero">
-      <div className="instructors-hero-overlay" />
-      <div className="container text-center instructors-hero-content">
-        <span className="section-label-light">OUR TEAM</span>
-        <h1 className="instructors-hero-heading">
-          TRAIN WITH PASSION.<br />
-          LEARN FROM <span className="gold-text">EXPERIENCE.</span>
-        </h1>
-        <p className="instructors-hero-sub">
-          Meet the people who turn every class into an experience.
-        </p>
-      </div>
-      <div className="about-breadcrumb">
-        <span>HOME</span><span className="bc-sep">/</span>
-        <span>CLASSES</span><span className="bc-sep">/</span>
-        <span className="gold-text">INSTRUCTORS</span>
-      </div>
-    </section>
+const Instructors = () => {
+  useSeo(
+    'Meet Our Professional Dance Trainers | Spark X Dance Studio',
+    'Learn from the best. Meet our expert dance trainers specialized in Hip Hop, Breaking, Western, and Cinematic Folk dance styles.'
+  );
 
-    {/* ── Grid ── */}
-    <section className="instructors-grid-section section-padding">
-      <div className="container">
-        <div className="text-center mb-5">
-          <span className="section-label">MEET THE SPARK X DANCE STUDIO TEAM</span>
-          <h2 className="heading-secondary">THE PEOPLE BEHIND <span className="gold-text">THE MOVES.</span></h2>
+  return (
+    <div className="instructors-page">
+      {/* ── Hero ── */}
+      <section className="instructors-hero">
+        <div className="instructors-hero-overlay" />
+        <div className="container text-center instructors-hero-content">
+          <span className="section-label-light">OUR TEAM</span>
+          <h1 className="instructors-hero-heading">
+            TRAIN WITH PASSION.<br />
+            LEARN FROM <span className="gold-text">EXPERIENCE.</span>
+          </h1>
+          <p className="instructors-hero-sub">
+            Meet the people who turn every class into an experience.
+          </p>
         </div>
-        <div className="instructors-grid">
-          {instructors.map((inst) => (
-            <InstructorCard key={inst.id} instructor={inst} />
-          ))}
+        <div className="about-breadcrumb">
+          <span>HOME</span><span className="bc-sep">/</span>
+          <span>CLASSES</span><span className="bc-sep">/</span>
+          <span className="gold-text">INSTRUCTORS</span>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* ── Join the team CTA ── */}
-    <section className="join-team-section section-padding dark-section">
-      <div className="container text-center">
-        <span className="section-label-light">CAREERS</span>
-        <h2 className="heading-secondary">PASSIONATE ABOUT <span className="gold-text">DANCE?</span></h2>
-        <p className="join-team-sub">We're always looking for talented instructors who share our passion for movement and teaching.</p>
-        <Link to="/contact" className="btn btn-outline-gold mt-4">
-          GET IN TOUCH <ArrowRight size={18} weight="bold" />
-        </Link>
-      </div>
-    </section>
-  </div>
-);
+      {/* ── Grid ── */}
+      <section className="instructors-grid-section section-padding">
+        <div className="container">
+          <div className="text-center mb-5">
+            <span className="section-label">MEET THE SPARK X DANCE STUDIO TEAM</span>
+            <h2 className="heading-secondary">THE PEOPLE BEHIND <span className="gold-text">THE MOVES.</span></h2>
+          </div>
+          <div className="instructors-grid">
+            {instructors.map((inst) => (
+              <InstructorCard key={inst.id} instructor={inst} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Join the team CTA ── */}
+      <section className="join-team-section section-padding dark-section">
+        <div className="container text-center">
+          <span className="section-label-light">CAREERS</span>
+          <h2 className="heading-secondary">PASSIONATE ABOUT <span className="gold-text">DANCE?</span></h2>
+          <p className="join-team-sub">We're always looking for talented instructors who share our passion for movement and teaching.</p>
+          <Link to="/contact" className="btn btn-outline-gold mt-4">
+            GET IN TOUCH <ArrowRight size={18} weight="bold" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
 
 export default Instructors;
-

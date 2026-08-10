@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, ChartBar } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Classes.css';
 
 const allClasses = [
@@ -70,6 +71,11 @@ const styleFilters = ['ALL', 'HIP HOP', 'FREESTYLE', 'WESTERN', 'FOLK', 'CINEMAT
 const ageFilters = ['ALL', 'KIDS', 'TEENS', 'ADULTS'];
 
 const Classes = () => {
+  useSeo(
+    'Dance Classes in Sivakasi | Hip Hop, Western, Folk & Breaking',
+    'Explore the wide variety of dance classes offered at Spark X Dance Studio. Choose from In-Studio and Online batches for kids, teens, and adults.'
+  );
+
   const [styleFilter, setStyleFilter] = useState('ALL');
   const [ageFilter, setAgeFilter] = useState('ALL');
 

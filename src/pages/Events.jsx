@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Clock, ArrowRight, Sparkle } from '@phosphor-icons/react';
+import useSeo from '../hooks/useSeo';
 import './Events.css';
 
 const upcomingEvents = [
@@ -48,6 +49,11 @@ const pastEvents = [
 ];
 
 const Events = () => {
+  useSeo(
+    'Upcoming Dance Events, Battles & Workshops | Spark X Dance Studio',
+    'Stay updated on our annual showcase, dance battle volumes, workshops, and intensive camps happening at Spark X Dance Studio in Sivakasi.'
+  );
+
   return (
     <div className="events-page">
       {/* ── Hero ── */}
