@@ -1,0 +1,257 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  padding: 1.1rem 0;
+  background-color: transparent;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: var(--glass-shadow);
+}
+
+.navbar.solid {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Container ───────────────────────── */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── Logo ───────────────────────────── */
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--text-black);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo-text.light {
+  color: var(--text-white);
+}
+
+/* ── Nav Links wrapper ──────────────── */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ── Each nav item (hover container) ── */
+.nav-item {
+  position: relative;
+}
+
+/* ── Base nav link / button ─────────── */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-black);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.nav-link.nav-light {
+  color: var(--text-white);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.caret {
+  transition: transform 0.25s ease;
+}
+
+.nav-item:hover .caret {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown Menu (desktop) ─────────── */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  min-width: 220px;
+  padding: 0.5rem 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+/* Arrow tip */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--bg-white);
+}
+
+.nav-item:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-dark-gray);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dropdown-link:hover {
+  color: var(--primary-gold);
+  background: var(--primary-gold-light);
+  padding-left: 1.6rem;
+}
+
+/* Gold left accent on last hovered */
+.dropdown-link + .dropdown-link {
+  border-top: 1px solid var(--border-color);
+}
+
+/* ── CTA Button ───────────────────────── */
+.nav-btn {
+  padding: 0.6rem 1.3rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+/* ── Mobile hamburger ─────────────────── */
+.mobile-menu-btn {
+  display: none;
+  color: var(--text-black);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu-btn.light {
+  color: var(--text-white);
+}
+
+/* ── Mobile accordion dropdown ──────── */
+.mobile-dropdown {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-light-gray);
+  border-radius: 8px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+.mobile-dropdown-link {
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  color: var(--text-dark-gray);
+  border-bottom: 1px solid var(--border-color);
+  transition: color 0.2s ease;
+}
+
+.mobile-dropdown-link:last-child {
+  border-bottom: none;
+}
+
+.mobile-dropdown-link:hover {
+  color: var(--primary-gold);
+}
+
+/* ── Responsive ─────────────────────── */
+@media (max-width: 1100px) {
+  .navbar-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--bg-white);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 5rem 1.5rem 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.12);
+    gap: 0.25rem;
+    overflow-y: auto;
+  }
+
+  .navbar-links.active {
+    right: 0;
+  }
+
+  .nav-link {
+    color: var(--text-black) !important;
+    font-size: 1.05rem;
+    padding: 0.8rem 0.5rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Hide desktop dropdown on mobile */
+  .nav-item:hover .dropdown-menu {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+    z-index: 1001;
+  }
+
+  .nav-btn {
+    margin-left: 0;
+    margin-top: 1rem;
+    width: 100%;
+  }
+}

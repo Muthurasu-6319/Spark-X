@@ -1,0 +1,419 @@
+:root {
+  /* Brand Accent Colors: Premium Gold & Black/White */
+  --primary-gold: #D4AF37;
+  --primary-gold-hover: #C9A227;
+  --primary-gold-light: rgba(212, 175, 55, 0.12);
+  --border-gold: rgba(212, 175, 55, 0.35);
+  
+  --bg-white: #ffffff;
+  --bg-light-gray: #f8fafc; /* cool slate tinted gray */
+  --bg-black: #0f172a; /* deep navy/slate black */
+  --text-black: #0f172a;
+  --text-dark-gray: #334155;
+  --text-light-gray: #64748b;
+  --text-white: #ffffff;
+  --border-color: rgba(148, 163, 184, 0.12);
+  
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.1);
+  --shadow-gold: 0 8px 30px rgba(212, 175, 55, 0.2);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  
+  /* Glassmorphism Design System Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-hover: rgba(255, 255, 255, 0.8);
+  --glass-bg-dark: rgba(15, 23, 42, 0.6);
+  --glass-bg-dark-hover: rgba(15, 23, 42, 0.75);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-border-dark: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(16px) saturate(180%);
+  --glass-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.05);
+  --glass-shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: var(--bg-white);
+  background-image: 
+    radial-gradient(circle at 85% 10%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 15% 75%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: var(--text-black);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Premium Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.heading-primary {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #0f172a 20%, var(--primary-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heading-secondary {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #0f172a 40%, var(--primary-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ensure headings on dark backgrounds remain perfectly visible using white-to-gold gradients */
+.dark-section h1,
+.dark-section h2,
+.dark-section .heading-primary,
+.dark-section .heading-secondary,
+.hero-section h1,
+.hero-section h2,
+.hero-section .heading-primary,
+.hero-section .heading-secondary,
+.services-hero h1,
+.about-hero h1,
+.classes-hero h1,
+.gallery-hero h1,
+.events-hero h1,
+.contact-hero h1,
+.svc-hero h1 {
+  background: linear-gradient(135deg, #ffffff 40%, var(--primary-gold) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-padding {
+  padding: 6rem 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.gold-text {
+  color: var(--primary-gold);
+}
+
+.logo-x-gold {
+  color: #D4AF37 !important;
+}
+
+.bg-white {
+  background-color: var(--bg-white);
+}
+
+.border-top {
+  border-top: 1px solid var(--border-color);
+}
+
+/* ─── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 2.2rem;
+  height: 50px;
+  box-sizing: border-box;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 30px; /* premium rounded pills */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Gold filled — primary action */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-hover) 100%);
+  color: #000;
+  border: 1.5px solid var(--primary-gold);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(212, 175, 55, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+}
+
+/* Gold outline — secondary action */
+.btn-outline-gold {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--primary-gold);
+  border: 1.5px solid var(--primary-gold);
+  box-shadow: var(--glass-shadow);
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--primary-gold);
+  color: #000;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Dark outline — on light backgrounds */
+.btn-outline-dark {
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-black);
+  border: 1.5px solid var(--text-black);
+  box-shadow: var(--glass-shadow);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--text-black);
+  color: var(--bg-white);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+/* White — for dark backgrounds */
+.btn-white {
+  background-color: var(--bg-white);
+  color: #000;
+  border: 1.5px solid var(--bg-white);
+}
+
+.btn-white:hover {
+  background-color: transparent;
+  color: var(--bg-white);
+  transform: translateY(-3px);
+}
+
+/* Dark Sections */
+.dark-section {
+  background-color: var(--bg-black);
+  color: var(--text-white);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.glass-panel-dark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-dark);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel-dark:hover {
+  background: var(--glass-bg-dark-hover);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
+
+/* ─── TRIAL MODAL OVERLAY ─────────────────────────────────── */
+.trial-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.7); /* translucent dark overlay */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeInOverlay 0.3s ease forwards;
+}
+
+.trial-modal-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 3rem 2.5rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.85); /* clean light glass */
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.18);
+  animation: scaleUpModal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.trial-modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  color: var(--text-light-gray);
+  transition: all 0.22s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.trial-modal-close:hover {
+  color: var(--text-black);
+  background: rgba(0, 0, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+.trial-form .form-group label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text-dark-gray);
+  margin-bottom: 0.5rem;
+}
+
+.trial-form .form-group input,
+.trial-form .form-group select {
+  width: 100%;
+  height: 48px;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  color: var(--text-black);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.trial-form .form-group input:focus,
+.trial-form .form-group select:focus {
+  border-color: var(--primary-gold);
+  background-color: #fff;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+.trial-success {
+  padding: 2rem 0;
+}
+
+.trial-success h3 {
+  letter-spacing: 0.5px;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUpModal {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Global Logo Brand Styles */
+.logo-text {
+  font-family: inherit;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.logo-subtext {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  margin-left: 8px;
+  text-transform: uppercase;
+  color: var(--primary-gold);
+}

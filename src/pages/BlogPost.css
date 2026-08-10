@@ -1,0 +1,228 @@
+/* ═══════════════ BLOG POST DETAIL PAGE STYLES ═══════════════ */
+
+.blog-post-page {
+  background: var(--bg-white);
+}
+
+.blog-post-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-light-gray);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.22s ease;
+}
+
+.back-link:hover {
+  color: var(--primary-gold);
+}
+
+.post-category-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: var(--primary-gold-light);
+  border: 1px solid var(--border-gold);
+  color: var(--primary-gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.post-title {
+  margin-top: 0.6rem;
+  line-height: 1.25;
+}
+
+.post-meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-light-gray);
+  flex-wrap: wrap;
+}
+
+.post-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.post-cover-image {
+  height: 480px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  border: var(--glass-border);
+}
+
+.post-content-wrapper {
+  padding: 3rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+}
+
+/* Article inner elements typography styling */
+
+.post-body-content {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-dark-gray);
+}
+
+.post-body-content h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 2.2rem 0 1rem;
+  color: var(--text-black);
+}
+
+.post-body-content h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 1.8rem 0 0.8rem;
+  color: var(--text-black);
+}
+
+.post-body-content p {
+  margin-bottom: 1.5rem;
+}
+
+.post-body-content ul, .post-body-content ol {
+  margin-bottom: 1.8rem;
+  padding-left: 1.8rem;
+}
+
+.post-body-content li {
+  margin-bottom: 0.6rem;
+}
+
+.post-body-content strong {
+  color: var(--text-black);
+}
+
+.post-body-content blockquote {
+  border-left: 4px solid var(--primary-gold);
+  padding: 0.8rem 1.8rem;
+  margin: 2rem 0;
+  font-style: italic;
+  font-size: 1.2rem;
+  background: var(--primary-gold-light);
+  color: var(--text-black);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Recommendations Grid */
+
+.blog-recommendations {
+  background-color: var(--bg-light-gray);
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.rec-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: var(--glass-bg);
+  transition: all 0.3s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.rec-card-img {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+}
+
+.rec-card-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.rec-category {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--primary-gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.rec-card-body h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+  color: var(--text-black);
+  flex-grow: 1;
+}
+
+.rec-card-body h3 a:hover {
+  color: var(--primary-gold);
+}
+
+.rec-link {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--primary-gold);
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rec-link:hover {
+  gap: 0.5rem;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 900px) {
+  .recommendations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .post-cover-image {
+    height: 320px;
+  }
+  .post-content-wrapper {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+  .post-cover-image {
+    height: 220px;
+  }
+  .post-content-wrapper {
+    padding: 1.5rem;
+  }
+}

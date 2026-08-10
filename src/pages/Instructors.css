@@ -1,0 +1,162 @@
+/* ═══════════════ INSTRUCTORS PAGE ═══════════════ */
+
+.instructors-hero {
+  height: 62vh;
+  min-height: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url('/images/style-western.png');
+  background-size: cover;
+  background-position: center top;
+  overflow: hidden;
+}
+
+.instructors-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--primary-gold), transparent);
+}
+
+.instructors-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at bottom, rgba(212,175,55,0.07), transparent 60%);
+}
+
+.instructors-hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.instructors-hero-heading {
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 1rem 0 1.2rem;
+}
+
+.instructors-hero-sub {
+  font-size: 1.05rem;
+  color: #ccc;
+  max-width: 500px;
+}
+
+/* ── Instructors Grid ── */
+.instructors-grid-section {
+  background: var(--bg-light-gray);
+}
+
+.instructors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+/* ── Instructor Card ── */
+.instructor-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid var(--border-color);
+  transition: all 0.35s ease;
+}
+
+.instructor-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.instructor-img-wrap {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+}
+
+.instructor-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.instructor-card:hover .instructor-img-wrap img {
+  transform: scale(1.06);
+}
+
+.instructor-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+}
+
+.instructor-card-info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.instructor-card-info h3 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 0.3rem;
+}
+
+.instructor-role {
+  font-size: 0.85rem;
+  color: var(--text-light-gray);
+  margin-bottom: 1rem;
+}
+
+.instructor-style-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.instructor-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--border-gold);
+  color: var(--primary-gold);
+  border-radius: 20px;
+}
+
+.instructor-exp {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark-gray);
+}
+
+/* ── Join Team Section ── */
+.join-team-sub {
+  color: #bbb;
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 1rem auto 0;
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .instructors-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .instructors-grid { grid-template-columns: 1fr; }
+}
