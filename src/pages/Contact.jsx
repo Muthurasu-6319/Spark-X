@@ -6,8 +6,9 @@ import './Contact.css';
 
 const Contact = () => {
   useSeo(
-    'Contact Spark X Dance Studio | Address, Phone & Location',
-    'Get in touch with us to book a free trial class. Find our studio address, phone numbers, WhatsApp, and interactive location map in Sivakasi.'
+    'Contact Spark X Dance Studio | Address, Phone & Location in Sivakasi',
+    'Visit or contact Spark X Dance Studio in Sivakasi. Get our address, WhatsApp number, map directions & book a free trial class today!',
+    'dance studio address Sivakasi, Spark X Dance Studio contact, dance class phone number Sivakasi, dance studio location Sivakasi'
   );
 
   const [formData, setFormData] = useState({

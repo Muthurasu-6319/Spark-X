@@ -49,8 +49,9 @@ const servicesList = [
 
 const Services = () => {
   useSeo(
-    'Choreography Services & Special Batches | Spark X Dance Studio',
-    'Professional dance services in Sivakasi. School/college culturals, wedding choreography, personal training, reels/music video shoots, and student batches.'
+    'Choreography Services & Dance Training in Sivakasi | Spark X Dance Studio',
+    'Professional dance services in Sivakasi. School/college culturals, wedding choreography, personal training, reels/music video shoots and student batches.',
+    'choreography Sivakasi, school dance Sivakasi, wedding choreography Sivakasi, music video dance Sivakasi, personal dance trainer Sivakasi'
   );
 
   return (

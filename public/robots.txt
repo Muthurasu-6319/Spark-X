@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow admin or internal paths (if any)
+Disallow: /admin/
+Disallow: /.env
+
+# Sitemap location
+Sitemap: https://spark-x-eta.vercel.app/sitemap.xml

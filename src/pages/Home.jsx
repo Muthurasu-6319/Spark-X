@@ -17,7 +17,8 @@ import useSeo from '../hooks/useSeo';
 const Home = () => {
   useSeo(
     'Best Dance Classes in Sivakasi | Hip Hop, Western, Folk & Breaking',
-    'Welcome to Spark X Dance Studio in Sivakasi. Join our expert dance classes for Hip Hop, Western, Freestyle, Cinematic Folk, and Breaking. All ages welcome (Online & In-Studio)!'
+    'Spark X Dance Studio – Best dance studio in Sivakasi. Expert Hip Hop, Western, Folk, Cinematic Folk & Breaking classes for Kids, Teens & Adults. Online & In-Studio.',
+    'best dance studio in Sivakasi, dance classes in Sivakasi, hip hop classes Sivakasi, western dance Sivakasi, folk dance Sivakasi, dance classes for kids Sivakasi, Spark X Dance Studio'
   );
 
   return (

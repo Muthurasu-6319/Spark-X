@@ -73,7 +73,8 @@ const ageFilters = ['ALL', 'KIDS', 'TEENS', 'ADULTS'];
 const Classes = () => {
   useSeo(
     'Dance Classes in Sivakasi | Hip Hop, Western, Folk & Breaking',
-    'Explore the wide variety of dance classes offered at Spark X Dance Studio. Choose from In-Studio and Online batches for kids, teens, and adults.'
+    'Explore dance classes at Spark X Dance Studio in Sivakasi. Hip Hop, Western, Freestyle, Folk, Cinematic Folk & Breaking for all ages. Book a free trial!',
+    'hip hop classes Sivakasi, western dance classes Sivakasi, folk dance Sivakasi, breaking dance Sivakasi, dance classes for teens Sivakasi, dance classes for adults Sivakasi'
   );
 
   const [styleFilter, setStyleFilter] = useState('ALL');

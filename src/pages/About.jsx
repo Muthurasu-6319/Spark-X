@@ -325,7 +325,8 @@ const AboutLocation = () => (
 const About = () => {
   useSeo(
     'About Our Dance Studio & Trainers in Sivakasi',
-    'Discover the story behind Spark X Dance Studio. Meet our professional trainers, explore our structured batches (Kids, Teens, Adults), and learn about our focus on performance guidance.'
+    'Discover the story behind Spark X Dance Studio – the best dance studio in Sivakasi. Professional trainers, structured batches for Kids, Teens & Adults.',
+    'dance studio Sivakasi, dance trainer Sivakasi, best dance school Sivakasi, Spark X Dance Studio about'
   );
 
   return (
