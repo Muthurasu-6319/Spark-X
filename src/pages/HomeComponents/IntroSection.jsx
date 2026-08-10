@@ -21,8 +21,8 @@ const IntroSection = () => {
             <li>Experienced dancers</li>
             <li>Online Classes (Available globally)</li>
           </ul>
-          <Link to="/about" className="btn btn-outline-gold mt-4" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-            DISCOVER SPARK X DANCE STUDIO <ArrowRight size={20} weight="bold" />
+          <Link to="/about" className="btn btn-outline-gold mt-4" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%' }}>
+            DISCOVER MORE <ArrowRight size={18} weight="bold" />
           </Link>
         </div>
       </div>

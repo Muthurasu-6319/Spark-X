@@ -417,3 +417,15 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
   color: var(--primary-gold);
 }
+
+/* ── Mobile button fix ─────────────────────────────────── */
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    padding: 0 1.2rem;
+    height: auto;
+    min-height: 48px;
+    text-align: center;
+    line-height: 1.4;
+  }
+}
