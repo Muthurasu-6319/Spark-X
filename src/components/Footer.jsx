@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { InstagramLogo, WhatsappLogo, Phone } from '@phosphor-icons/react';
+import logoImg from '../assets/cropped_circle_image.png';
 import './Footer.css';
 
 const Footer = () => {
@@ -10,13 +11,13 @@ const Footer = () => {
         <div className="container footer-content">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <span className="logo-text">SPARK <span className="logo-x-gold">X</span> <span className="logo-subtext">DANCE STUDIO</span></span>
+              <img src={logoImg} alt="Spark X Dance Studio" className="footer-logo-img" />
             </Link>
             <p>Where passion meets movement and every step tells a story.</p>
             <div className="footer-socials">
-              <a href="#"><InstagramLogo size={24} weight="fill" /></a>
-              <a href="#"><WhatsappLogo size={24} weight="fill" /></a>
-              <a href="#"><Phone size={24} weight="fill" /></a>
+              <a href="https://www.instagram.com/sparkx_dancestudio/" target="_blank" rel="noreferrer" title="Instagram"><InstagramLogo size={24} weight="fill" /></a>
+              <a href="https://wa.me/919789501288" target="_blank" rel="noreferrer" title="WhatsApp"><WhatsappLogo size={24} weight="fill" /></a>
+              <a href="tel:+919789501288" title="Call Us"><Phone size={24} weight="fill" /></a>
             </div>
           </div>
 
@@ -38,9 +39,9 @@ const Footer = () => {
             </div>
             <div className="footer-links-col">
               <h4>Connect</h4>
-              <a href="#">Instagram</a>
-              <a href="#">WhatsApp</a>
-              <a href="#">Phone</a>
+              <a href="https://www.instagram.com/sparkx_dancestudio/" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://wa.me/919789501288" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a href="tel:+919789501288">📞 97895 01288</a>
             </div>
           </div>
         </div>

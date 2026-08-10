@@ -11,10 +11,19 @@
   margin-bottom: 4rem;
 }
 
-.footer-brand .logo-text {
-  color: var(--text-white);
+.footer-logo-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
   margin-bottom: 1rem;
-  display: inline-block;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.footer-logo:hover .footer-logo-img {
+  filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.65));
+  transform: scale(1.05);
 }
 
 .footer-brand p {
