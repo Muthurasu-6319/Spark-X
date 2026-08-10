@@ -1,13 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@phosphor-icons/react';
+import logoImg from '../../assets/cropped_circle_image.png';
 
 const IntroSection = () => {
   return (
     <section className="intro-section dark-section section-padding">
       <div className="container intro-grid">
         <div className="intro-left">
-          <h2 className="heading-secondary">SPARK X<br/>DANCE STUDIO</h2>
+          <img src={logoImg} alt="Spark X Dance Studio" className="intro-logo-img" />
         </div>
         <div className="intro-right">
           <p className="intro-text">

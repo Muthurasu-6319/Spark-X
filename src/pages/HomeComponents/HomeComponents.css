@@ -248,6 +248,21 @@
   align-items: center;
 }
 
+.intro-logo-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.4));
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.intro-logo-img:hover {
+  filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.75));
+  transform: scale(1.05) rotate(3deg);
+}
+
 .intro-text {
   font-size: 1.5rem;
   font-weight: 500;
